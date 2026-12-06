@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07050c">
+    <title>Para Ti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --negro-fondo: #07050c;
+            --negro-panel: rgba(18, 10, 30, 0.82);
+            --morado-neon: #a855f7;
+            --lila-neon: #d8b4fe;
+            --lila-claro: #f3e8ff;
+            --morado-profundo: #3b0764;
+            --texto-claro: #f7f0ff;
+            --texto-suave: #bea9d6;
+            --brillo-suave: 0 0 18px rgba(168, 85, 247, 0.35);
+            --brillo-fuerte: 0 0 34px rgba(216, 180, 254, 0.68);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--negro-fondo);
+            color: var(--texto-claro);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* =========================================================
+           FONDO AMBIENTAL DARK NEÓN CON REJILLA SUTIL Y PARTÍCULAS
+           ========================================================= */
+        .fondo-ambiental {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 66% 50%, rgba(126, 34, 206, 0.22) 0%, rgba(16, 8, 28, 0.85) 52%, #050309 100%);
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .rejilla-sutil {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+        }
+
+        .orbe {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.26;
+            animation: flotarOrbe 14s ease-in-out infinite alternate;
+        }
+
+        .orbe-1 {
+            width: 440px;
+            height: 440px;
+            background: var(--morado-neon);
+            top: -110px;
+            right: -90px;
+        }
+
+        .orbe-2 {
+            width: 380px;
+            height: 380px;
+            background: #7e22ce;
+            bottom: -130px;
+            left: -70px;
+            animation-delay: -5s;
+        }
+
+        @keyframes flotarOrbe {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -30px) scale(1.12); }
+        }
+
+        .particula {
+            position: absolute;
+            background: var(--lila-neon);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 9px var(--lila-neon);
+            animation: subirParticula linear infinite;
+        }
+
+        @keyframes subirParticula {
+            0%   { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            20%  { opacity: 0.48; }
+            80%  { opacity: 0.35; }
+            100% { transform: translateY(-10vh) scale(1.15); opacity: 0; }
+        }
+
+        /* =========================================================
+           1. PANTALLA INICIAL: CANDADO CORAZÓN MUY DETALLADO + LLAVE
+           ========================================================= */
+        #pantalla-candado {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #190b2e 0%, #07040e 72%, #030206 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.95s;
+        }
+
+        #pantalla-candado.desbloqueado {
+            opacity: 0;
+            transform: scale(1.08);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .halo-candado {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(168, 85, 247, 0.05) 55%, transparent 75%);
+            pointer-events: none;
+            animation: respirarHalo 3.2s ease-in-out infinite;
+        }
+
+        @keyframes respirarHalo {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50%      { transform: scale(1.08); opacity: 1; }
+        }
+
+        .escena-candado {
+            position: relative;
+            width: 390px;
+            height: 315px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding-left: 24px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .svg-candado {
+            width: 256px;
+            height: 268px;
+            overflow: visible;
+            filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.45))
+                    drop-shadow(0 20px 38px rgba(0, 0, 0, 0.88));
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+
+        .escena-candado:hover .svg-candado {
+            filter: drop-shadow(0 0 34px rgba(216, 180, 254, 0.72))
+                    drop-shadow(0 22px 42px rgba(0, 0, 0, 0.92));
+        }
+
+        #arco-candado {
+            transform-origin: 184px 62px;
+            transition: transform 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+
+
+        #nucleo-cerradura {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .escena-candado.girando #nucleo-cerradura {
+            transform: rotate(90deg);
+        }
+
+        .destello {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: brillarEstrella 2.6s ease-in-out infinite;
+        }
+
+        .destello-2 { animation-delay: -0.9s; }
+        .destello-3 { animation-delay: -1.7s; }
+        .destello-4 { animation-delay: -2.2s; }
+
+        @keyframes brillarEstrella {
+            0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.3; }
+            50%      { transform: scale(1.28) rotate(45deg); opacity: 1; }
+        }
+
+        .escena-candado.abriendo .destello {
+            animation: estallidoBrillo 0.65s ease-out forwards;
+        }
+
+        @keyframes estallidoBrillo {
+            0%   { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.3) rotate(90deg); opacity: 0; }
+        }
+
+        .llave-wrapper {
+            position: absolute;
+            left: 149px;
+            top: 134px;
+            width: 170px;
+            height: 65px;
+            line-height: 0;
+            transform-origin: 3px 32px;
+            transform: translate(64px, 0) scale(1, 1);
+            pointer-events: none;
+            filter: drop-shadow(0 0 1.5px #12041f) drop-shadow(0 0 1.5px #12041f)
+                    drop-shadow(0 0 16px rgba(240, 171, 252, 0.9))
+                    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            animation: flotarLlave 2.6s ease-in-out infinite;
+        }
+
+        @keyframes flotarLlave {
+            0%, 100% { translate: 0 0; }
+            50%      { translate: 0 -5px; }
+        }
+
+        .llave-wrapper.insertada,
+        .llave-wrapper.girando,
+        .llave-wrapper.retirada {
+            animation: none;
+            translate: 0 0;
+        }
+
+        .llave-wrapper.insertada {
+            transform: translate(0, 0) scale(1, 1);
+        }
+
+        .llave-wrapper.girando {
+            transform: translate(0, 0) scale(1, 0.35);
+            transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+
+        .llave-wrapper.retirada {
+            transform: translate(70px, 0) scale(1, 1);
+            opacity: 0;
+            transition: transform 0.45s ease-in, opacity 0.4s ease;
+        }
+
+        .svg-llave {
+            display: block;
+            width: 170px;
+            height: 65px;
+            overflow: visible;
+        }
+
+        /* El arco sube y se abre hacia un lado, pivotando sobre su pata derecha */
+        .escena-candado.abriendo #arco-candado {
+            animation: abrirArco 0.9s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+        }
+        @keyframes abrirArco {
+            0%   { transform: translate(0, 0) scale(1, 1); }
+            35%  { transform: translate(0, -18px) scale(1, 1); }
+            100% { transform: translate(0, -18px) scale(-1, 1); }
+        }
+
+
+        .rayos {
+            position: absolute; left: 0; top: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px;
+            background: repeating-conic-gradient(rgba(243, 232, 255, 0.5) 0deg 3deg, transparent 3deg 14deg);
+            -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+            mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+            opacity: 0; animation: rayosApertura 2.2s ease-out forwards;
+        }
+        @keyframes rayosApertura {
+            0%   { opacity: 0; transform: scale(0.3) rotate(0deg); }
+            22%  { opacity: 1; }
+            100% { opacity: 0; transform: scale(1.5) rotate(45deg); }
+        }
+
+        .texto-candado {
+            margin-top: 14px;
+            color: var(--lila-neon);
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+            animation: pulsarTexto 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulsarTexto {
+            0%, 100% { opacity: 0.55; }
+            50%      { opacity: 1; }
+        }
+
+        /* --- Pregunta de la fecha --- */
+        .bloque-fecha { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; padding: 0 16px; text-align: center; z-index: 2; }
+        .zona-entrada { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px; max-height: 240px; transition: max-height 0.5s ease, opacity 0.35s ease, padding 0.5s ease; }
+        .bloque-fecha.enviado .zona-entrada { max-height: 0; opacity: 0; padding: 0; overflow: hidden; pointer-events: none; }
+        .pregunta-fecha { font-size: 1.6rem; font-weight: 600; color: var(--lila-claro); text-shadow: var(--brillo-fuerte); }
+        .campos-fecha { display: flex; align-items: center; gap: 8px; color: var(--lila-neon); font-size: 1.5rem; }
+        .campos-fecha input { width: 62px; padding: 10px 0; text-align: center; font-size: 1.4rem; color: var(--texto-claro); background: var(--negro-panel); border: 1.5px solid rgba(168, 85, 247, 0.55); border-radius: 12px; outline: none; box-shadow: var(--brillo-suave); user-select: text; -webkit-user-select: text; transition: border-color 0.25s, box-shadow 0.25s; }
+        .campos-fecha input#f-anio { width: 80px; }
+        .campos-fecha input:focus { border-color: var(--lila-neon); box-shadow: var(--brillo-fuerte); }
+        .campos-fecha input::placeholder { color: var(--texto-suave); opacity: 0.5; }
+        .btn-fecha { padding: 10px 36px; border-radius: 999px; border: 1.5px solid var(--lila-neon); background: linear-gradient(135deg, var(--morado-neon), var(--morado-profundo)); color: #fff; font-size: 1rem; cursor: pointer; box-shadow: var(--brillo-suave); transition: transform 0.2s, box-shadow 0.2s; }
+        .btn-fecha:hover { transform: scale(1.05); box-shadow: var(--brillo-fuerte); }
+        .bloque-fecha.error .campos-fecha { animation: temblarCampos 0.45s; }
+        @keyframes temblarCampos { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+        /* --- Apertura: onda + lluvia de corazones + destello --- */
+        .rafaga { position: absolute; left: 152px; top: 157px; width: 0; height: 0; pointer-events: none; z-index: 5; }
+        .corazon-volador { position: absolute; left: 0; top: 0; font-size: var(--s, 18px); color: var(--c, #d8b4fe); text-shadow: 0 0 12px var(--c, #a855f7); opacity: 0; animation: volarCorazon 1.7s cubic-bezier(0.12, 0.7, 0.3, 1) var(--d, 0s) forwards; }
+        @keyframes volarCorazon {
+            0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+            15%  { opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--r)); opacity: 0; }
+        }
+        .onda { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--lila-neon); box-shadow: 0 0 24px rgba(216, 180, 254, 0.8), inset 0 0 24px rgba(168, 85, 247, 0.5); transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; animation: ondaExpansiva 1.3s ease-out forwards; }
+        @keyframes ondaExpansiva { to { transform: translate(-50%, -50%) scale(18); opacity: 0; } }
+        .flash-apertura { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(243, 232, 255, 0.95), rgba(168, 85, 247, 0.35) 40%, transparent 70%); opacity: 0; pointer-events: none; z-index: 4; }
+        .flash-apertura.activo { animation: flashApertura 1s ease-out forwards; }
+        @keyframes flashApertura { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* =========================================================
+           2. CONTENEDOR PRINCIPAL Y TRANSICIONES
+           ========================================================= */
+        #contenedor-principal {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vista {
+            display: none;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .vista.activa {
+            display: flex;
+            animation: entrarVista 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .vista.saliendo {
+            display: flex;
+            animation: salirVista 0.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes entrarVista {
+            0%   { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        @keyframes salirVista {
+            0%   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-18px) scale(0.96); filter: blur(6px); }
+        }
+
+        .btn-volver {
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            background: var(--negro-panel);
+            backdrop-filter: blur(14px);
+            color: var(--lila-neon);
+            border: 1.5px solid rgba(168, 85, 247, 0.55);
+            padding: 11px 22px;
+            border-radius: 14px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--brillo-suave);
+            transition: all 0.25s ease;
+            z-index: 50;
+            opacity: 0;
+            transform: translateX(-15px);
+            pointer-events: none;
+        }
+
+        .btn-volver.visible {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .btn-volver:hover {
+            background: rgba(168, 85, 247, 0.25);
+            color: #ffffff;
+            border-color: var(--lila-neon);
+            box-shadow: var(--brillo-fuerte);
+            transform: translateX(-4px);
+        }
+
+        /* =========================================================
+           3. MENÚ EN SEMICÍRCULO ABIERTO HACIA EL CENTRO + REPRODUCTOR
+           ========================================================= */
+        #vista-menu {
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 6%;
+            padding: 0 5%;
+        }
+
+        .menu-circular {
+            position: relative;
+            width: 345px;
+            height: 495px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 32px;
+            z-index: 10;
+        }
+
+        .arco-abierto {
+            position: absolute;
+            right: -35px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 265px;
+            height: 445px;
+            border-left: 2px solid rgba(168, 85, 247, 0.42);
+            border-top: 2px solid rgba(168, 85, 247, 0.14);
+            border-bottom: 2px solid rgba(168, 85, 247, 0.14);
+            border-right: none;
+            border-radius: 265px 0 0 265px;
+            box-shadow: -8px 0 26px rgba(168, 85, 247, 0.14), inset 6px 0 18px rgba(216, 180, 254, 0.06);
+            pointer-events: none;
+        }
+
+        .arco-abierto::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-left: 1px dashed rgba(216, 180, 254, 0.25);
+            border-right: none;
+            border-radius: 255px 0 0 255px;
+        }
+
+        .item-arco {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #vista-menu.animado .item-arco {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        #vista-menu.animado .item-arco:nth-child(2) { transition-delay: 0.08s; }
+        #vista-menu.animado .item-arco:nth-child(3) { transition-delay: 0.16s; }
+        #vista-menu.animado .item-arco:nth-child(4) { transition-delay: 0.24s; }
+        #vista-menu.animado .item-arco:nth-child(5) { transition-delay: 0.32s; }
+
+        .btn-arco {
+            width: 248px;
+            padding: 18px 26px;
+            background: linear-gradient(135deg, rgba(28, 16, 46, 0.88), rgba(14, 8, 24, 0.88));
+            backdrop-filter: blur(14px);
+            color: var(--texto-claro);
+            border: 1.5px solid rgba(168, 85, 247, 0.48);
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: right;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 14px rgba(168, 85, 247, 0.1);
+            transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-arco::before {
+            content: "";
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lila-neon);
+            box-shadow: 0 0 10px var(--lila-neon);
+            opacity: 0.75;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-arco span {
+            margin-right: 16px;
+        }
+
+        .pos-1 { transform: translateX(65px) rotate(13deg); }
+        .pos-2 { transform: translateX(12px) rotate(4.5deg); }
+        .pos-3 { transform: translateX(12px) rotate(-4.5deg); }
+        .pos-4 { transform: translateX(65px) rotate(-13deg); }
+
+        .btn-arco:hover {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(59, 7, 100, 0.55));
+            border-color: var(--lila-neon);
+            color: #ffffff;
+            box-shadow: 0 0 26px rgba(168, 85, 247, 0.5), inset 0 0 18px rgba(216, 180, 254, 0.22);
+        }
+
+        .btn-arco:hover::before {
+            transform: translateY(-50%) scale(1.45);
+            box-shadow: 0 0 16px #ffffff, 0 0 24px var(--lila-neon);
+        }
+
+        .pos-1:hover { transform: translateX(80px) rotate(13deg) scale(1.05); }
+        .pos-2:hover { transform: translateX(28px) rotate(4.5deg) scale(1.05); }
+        .pos-3:hover { transform: translateX(28px) rotate(-4.5deg) scale(1.05); }
+        .pos-4:hover { transform: translateX(80px) rotate(-13deg) scale(1.05); }
+
+        /* =========================================================
+           REPRODUCTOR PROTAGONISTA DARK NEÓN CON ECUALIZADOR SUTIL
+           ========================================================= */
+        .zona-reproductor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.7s ease 0.2s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+
+        #vista-menu.animado .zona-reproductor {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .tarjeta-reproductor {
+            background: linear-gradient(160deg, rgba(25, 14, 42, 0.88), rgba(12, 7, 22, 0.9));
+            backdrop-filter: blur(18px);
+            padding: 34px 38px;
+            border-radius: 34px;
+            border: 1.5px solid rgba(168, 85, 247, 0.48);
+            box-shadow: 0 22px 58px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 32px rgba(168, 85, 247, 0.16);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 395px;
+            max-width: 92vw;
+            transition: box-shadow 0.5s ease, border-color 0.5s ease;
+        }
+
+        .tarjeta-reproductor.reproduciendo {
+            border-color: rgba(216, 180, 254, 0.75);
+            box-shadow: 0 22px 58px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 42px rgba(168, 85, 247, 0.35);
+        }
+
+        .contenedor-foto-cancion {
+            position: relative;
+            width: 245px;
+            height: 245px;
+            border-radius: 26px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(216, 180, 254, 0.58);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(168, 85, 247, 0.32);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .contenedor-foto-cancion:hover {
+            transform: scale(1.045);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), 0 0 34px rgba(216, 180, 254, 0.58);
+        }
+
+        .contenedor-foto-cancion img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .contenedor-foto-cancion:hover img {
+            transform: scale(1.06);
+        }
+
+        .etiqueta-tocar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(8, 5, 14, 0.94), rgba(8, 5, 14, 0.35));
+            color: var(--lila-neon);
+            text-align: center;
+            font-size: 0.82rem;
+            letter-spacing: 0.8px;
+            padding: 10px 0 8px;
+        }
+
+        .cabecera-cancion {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ecualizador {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+        }
+
+        .ecualizador i {
+            display: block;
+            width: 3px;
+            height: 5px;
+            border-radius: 3px;
+            background: var(--lila-neon);
+            box-shadow: 0 0 8px var(--morado-neon);
+            transition: height 0.2s;
+        }
+
+        .tarjeta-reproductor.reproduciendo .ecualizador i {
+            animation: ondaRitmo 0.85s ease-in-out infinite alternate;
+        }
+        .tarjeta-reproductor.reproduciendo .ecualizador i:nth-child(2) { animation-delay: -0.25s; }
+        .tarjeta-reproductor.reproduciendo .ecualizador i:nth-child(3) { animation-delay: -0.5s; }
+        .tarjeta-reproductor.reproduciendo .ecualizador i:nth-child(4) { animation-delay: -0.15s; }
+
+        @keyframes ondaRitmo {
+            0%   { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        .titulo-cancion {
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+        }
+
+        .artista-cancion {
+            font-size: 0.96rem;
+            color: var(--texto-suave);
+            margin-top: 4px;
+            margin-bottom: 18px;
+        }
+
+        .progreso-contenedor {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .barra-fondo {
+            width: 100%;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .barra-relleno {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--morado-neon), var(--lila-neon));
+            box-shadow: 0 0 12px var(--morado-neon);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .tiempos-cancion {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+            margin-top: 7px;
+            font-weight: 600;
+        }
+
+        .controles-audio {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .btn-control {
+            background: none;
+            border: none;
+            color: var(--texto-suave);
+            font-size: 1.45rem;
+            cursor: pointer;
+            transition: transform 0.2s, color 0.2s, text-shadow 0.2s;
+        }
+
+        .btn-control:hover {
+            color: var(--lila-neon);
+            text-shadow: 0 0 12px var(--morado-neon);
+            transform: scale(1.18);
+        }
+
+        .btn-play-pausa {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--morado-neon), #6b21a8);
+            color: white;
+            border: 1.5px solid var(--lila-neon);
+            font-size: 1.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
+            transition: transform 0.22s, box-shadow 0.22s;
+        }
+
+        .btn-play-pausa:hover {
+            transform: scale(1.09);
+            box-shadow: 0 0 32px rgba(216, 180, 254, 0.75);
+        }
+
+        /* =========================================================
+           4. SELECTOR HORIZONTAL ESTILO XBOX 360 CON MARCO ADAPTATIVO
+           ========================================================= */
+        .vista-secundaria {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 65px 20px 25px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+            letter-spacing: 0.5px;
+        }
+
+        .xbox-wrapper {
+            width: 100%;
+            max-width: 1320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .xbox-carril-controles {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        .btn-flecha-xbox {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--negro-panel);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(168, 85, 247, 0.5);
+            color: var(--lila-neon);
+            font-size: 1.25rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: var(--brillo-suave);
+            transition: all 0.25s ease;
+            z-index: 15;
+        }
+
+        .btn-flecha-xbox:hover {
+            background: rgba(168, 85, 247, 0.28);
+            color: #ffffff;
+            border-color: var(--lila-neon);
+            transform: scale(1.1);
+            box-shadow: var(--brillo-fuerte);
+        }
+
+        .xbox-fila-horizontal {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 85px 42vw;
+            width: 100%;
+            scrollbar-width: none;
+            cursor: grab;
+            will-change: scroll-position;
+        }
+
+        .xbox-fila-horizontal::-webkit-scrollbar {
+            display: none;
+        }
+
+        .xbox-fila-horizontal.arrastrando {
+            cursor: grabbing;
+        }
+
+        .tile-xbox {
+            flex: 0 0 210px;
+            height: 270px;
+            border-radius: 20px;
+            background: var(--negro-panel);
+            border: 2px solid rgba(168, 85, 247, 0.35);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            opacity: 0.65;
+            transform: scale(0.92);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease;
+            will-change: transform;
+        }
+
+        .tile-xbox img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tile-xbox.enfocada:not(.expandida),
+        .tile-xbox:hover:not(.expandida) {
+            opacity: 1;
+            transform: scale(1.07);
+            border-color: rgba(216, 180, 254, 0.8);
+            box-shadow: 0 0 24px rgba(168, 85, 247, 0.5), 0 18px 35px rgba(0, 0, 0, 0.8);
+            z-index: 5;
+        }
+
+        /* Marco que se ajusta exactamente al contorno de la foto completa */
+        .tile-xbox.expandida {
+            flex: 0 0 auto;
+            width: auto;
+            height: auto;
+            opacity: 1;
+            transform: scale(1.04);
+            margin: 0 48px;
+            padding: 0;
+            border-color: var(--lila-neon);
+            background: var(--negro-panel);
+            box-shadow: 0 0 42px rgba(168, 85, 247, 0.85), 0 25px 50px rgba(0, 0, 0, 0.92);
+            z-index: 12;
+        }
+
+        .tile-xbox.expandida img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 66vw;
+            max-height: 58vh;
+            object-fit: contain;
+        }
+
+        .badge-xbox {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(9, 6, 15, 0.84);
+            border: 1px solid rgba(216, 180, 254, 0.48);
+            color: var(--lila-neon);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .pie-tile-xbox {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 26px 12px 10px;
+            background: linear-gradient(0deg, rgba(9, 6, 15, 0.96) 35%, transparent 100%);
+            text-align: center;
+        }
+
+        .pie-tile-xbox strong {
+            display: block;
+            font-size: 0.92rem;
+            color: #ffffff;
+        }
+
+        .fecha-tile-xbox {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: var(--lila-neon);
+            font-weight: 600;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(6px);
+            transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .tile-xbox.expandida .fecha-tile-xbox {
+            max-height: 36px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-seleccion-xbox {
+            margin-top: 4px;
+            text-align: center;
+            color: var(--texto-suave);
+            font-size: 0.94rem;
+        }
+
+        .info-seleccion-xbox strong {
+            color: var(--lila-neon);
+        }
+
+        /* =========================================================
+           5. OTRAS VISTAS SECUNDARIAS Y CANCIONES
+           ========================================================= */
+        .tarjeta-amor {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            background: var(--negro-panel);
+            backdrop-filter: blur(14px);
+            padding: 32px;
+            border-radius: 26px;
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--brillo-suave);
+            max-width: 880px;
+            width: 100%;
+        }
+
+        .tarjeta-amor img {
+            width: 240px;
+            height: 295px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1.5px solid rgba(216, 180, 254, 0.45);
+            background-color: #1a0f2e;
+            flex-shrink: 0;
+        }
+
+        .contenido-mi-amor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .intro-mi-amor {
+            font-size: 1.06rem;
+            line-height: 1.6;
+            color: var(--texto-suave);
+        }
+
+        .intro-mi-amor strong {
+            color: var(--lila-neon);
+        }
+
+        .caja-razon-amor {
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            border-radius: 18px;
+            padding: 20px 22px;
+            min-height: 124px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.08);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .caja-razon-amor.cambiando {
+            opacity: 0.25;
+            transform: translateY(6px);
+        }
+
+        .etiqueta-razon {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--lila-neon);
+            margin-bottom: 8px;
+        }
+
+        .texto-razon {
+            font-size: 1.14rem;
+            line-height: 1.65;
+            color: #ffffff;
+        }
+
+        .controles-razones {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .btn-razon {
+            background: rgba(24, 14, 40, 0.9);
+            color: var(--lila-neon);
+            border: 1.5px solid rgba(168, 85, 247, 0.5);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-razon:hover {
+            background: rgba(168, 85, 247, 0.26);
+            color: #ffffff;
+            border-color: var(--lila-neon);
+            box-shadow: var(--brillo-suave);
+        }
+
+        .puntos-razones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            max-width: 270px;
+        }
+
+        .punto-razon {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(216, 180, 254, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .punto-razon.activa {
+            background: var(--lila-neon);
+            transform: scale(1.35);
+            box-shadow: 0 0 10px var(--lila-neon);
+        }
+
+        .carta {
+            background: var(--negro-panel);
+            backdrop-filter: blur(14px);
+            padding: 45px;
+            border-radius: 26px;
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--brillo-suave);
+            font-size: 1.18rem;
+            line-height: 1.85;
+            max-width: 700px;
+            color: var(--texto-claro);
+        }
+
+        .tarjeta-tiempo {
+            background: var(--negro-panel);
+            backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(168, 85, 247, 0.5);
+            padding: 45px 60px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--brillo-suave);
+        }
+
+        .contador-numeros {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 28px 0;
+        }
+
+        .bloque-tiempo {
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            padding: 18px 22px;
+            border-radius: 18px;
+            min-width: 105px;
+            color: var(--texto-suave);
+        }
+
+        .bloque-tiempo span {
+            display: block;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+        }
+
+        .lista-canciones {
+            width: 100%;
+            max-width: 580px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+            padding: 6px;
+        }
+
+        .item-cancion {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--negro-panel);
+            backdrop-filter: blur(10px);
+            padding: 14px 22px;
+            border-radius: 18px;
+            border: 1.5px solid rgba(168, 85, 247, 0.35);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateX(75px) skewX(-6deg);
+            transition: transform 0.25s ease, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+
+        #vista-musica.animar-lista .item-cancion {
+            animation: pasarCancionEntrada 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--i) * 0.09s);
+        }
+
+        @keyframes pasarCancionEntrada {
+            0%   { opacity: 0; transform: translateX(85px) skewX(-8deg) scale(0.95); }
+            70%  { opacity: 1; transform: translateX(-8px) skewX(2deg) scale(1.01); }
+            100% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); }
+        }
+
+        .mini-portada-lista {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid rgba(216, 180, 254, 0.45);
+            flex-shrink: 0;
+        }
+
+        .datos-cancion-lista {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .datos-cancion-lista strong {
+            display: inline-block;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        .item-cancion.activa .datos-cancion-lista strong {
+            color: var(--lila-neon);
+            animation: deslizarTitulo 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes deslizarTitulo {
+            0%   { transform: translateX(0px); }
+            100% { transform: translateX(18px); }
+        }
+
+        .datos-cancion-lista small {
+            display: block;
+            color: var(--texto-suave);
+            font-size: 0.88rem;
+            margin-top: 2px;
+        }
+
+        .estado-cancion {
+            color: var(--lila-neon);
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .item-cancion:hover {
+            transform: translateX(8px) scale(1.01);
+            border-color: var(--lila-neon);
+            background: rgba(168, 85, 247, 0.2);
+            box-shadow: var(--brillo-suave);
+        }
+
+        .item-cancion.activa {
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.34), rgba(59, 7, 100, 0.65));
+            border-color: var(--lila-neon);
+            box-shadow: var(--brillo-suave);
+        }
+
+        @media (max-width: 850px) {
+            #vista-menu {
+                flex-direction: column-reverse;
+                justify-content: center;
+                padding: 20px;
+                gap: 24px;
+            }
+            .arco-abierto { display: none; }
+            .menu-circular {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+            .btn-arco, .pos-1, .pos-2, .pos-3, .pos-4 {
+                transform: none !important;
+                width: 165px;
+                text-align: center;
+                padding: 14px 10px;
+                font-size: 0.98rem;
+            }
+            .btn-arco::before { display: none; }
+            .btn-arco span { margin-right: 0; }
+            .tarjeta-amor {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px;
+                gap: 20px;
+            }
+            .tarjeta-amor img {
+                width: 190px;
+                height: 220px;
+            }
+            .controles-razones {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .tile-xbox.expandida { margin: 0 36px; }
+        }
+    </style>
+    <style id="refinamiento-visual">
+        /* Solo estilos: no toca HTML, JS, ids ni rutas de archivos */
+        * { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; }
+        h1, .pregunta-fecha, .titulo-cancion, .texto-razon, .carta, .carta p, .btn-arco, .bloque-tiempo span,
+        .pie-tile-xbox strong, .info-seleccion-xbox, .tarjeta-tiempo > p, .datos-cancion-lista strong, .intro-mi-amor {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        }
+
+        /* Fondo con un toque rosado y viñeta */
+        .orbe-1 { opacity: 0.34; }
+        .orbe-2 { background: #c026d3; opacity: 0.22; }
+        .fondo-ambiental::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(3, 1, 8, 0.65) 100%); }
+
+        /* Títulos */
+        h1 { font-style: italic; font-weight: 600; font-size: clamp(2.3rem, 5vw, 3.5rem); letter-spacing: 0.5px; margin-bottom: 20px; text-shadow: none;
+             background: linear-gradient(180deg, #ffffff 25%, #e9d5ff 65%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+             filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.55)); }
+        h1::after { content: "✦  ♥  ✦"; display: block; margin-top: 6px; font-size: 0.78rem; font-style: normal; letter-spacing: 0.7em; -webkit-text-fill-color: #f0abfc; color: #f0abfc; opacity: 0.85; }
+        .pregunta-fecha { font-style: italic; font-size: 2.1rem; font-weight: 600; }
+
+        /* Tarjetas de cristal */
+        .tarjeta-reproductor, .tarjeta-amor, .carta, .tarjeta-tiempo {
+            background: linear-gradient(155deg, rgba(52, 24, 86, 0.6), rgba(14, 8, 26, 0.8) 55%, rgba(34, 14, 58, 0.7));
+            border: 1px solid rgba(233, 213, 255, 0.28);
+            backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(168, 85, 247, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -34px 60px rgba(88, 28, 135, 0.18), 0 0 60px rgba(168, 85, 247, 0.18);
+        }
+        .tarjeta-reproductor.reproduciendo { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 70px rgba(192, 38, 211, 0.3); border-color: rgba(240, 171, 252, 0.6); }
+
+        /* Menú */
+        .arco-abierto { border-left-color: rgba(216, 180, 254, 0.55); filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.5)); }
+        .btn-arco { font-style: italic; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.2px; white-space: nowrap; color: #ffffff;
+                    background: linear-gradient(135deg, rgba(64, 26, 104, 0.78), rgba(18, 9, 32, 0.9)); border: 1px solid rgba(233, 213, 255, 0.35);
+                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        .btn-arco::before { content: "♥"; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; font-size: 0.85rem; line-height: 1; font-style: normal; color: #f0abfc; text-shadow: 0 0 10px #f0abfc; opacity: 0.9; }
+        .btn-arco:hover { background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(112, 26, 117, 0.65)); box-shadow: 0 0 34px rgba(192, 38, 211, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+        .btn-volver { border-radius: 999px; font-weight: 600; letter-spacing: 0.3px; border: 1px solid rgba(233, 213, 255, 0.35);
+                      background: linear-gradient(135deg, rgba(64, 26, 104, 0.7), rgba(14, 8, 26, 0.85)); }
+
+        /* Reproductor */
+        .contenedor-foto-cancion { border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 34px rgba(168, 85, 247, 0.4); }
+        .tarjeta-reproductor.reproduciendo .contenedor-foto-cancion { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 44px rgba(240, 171, 252, 0.5); }
+        .titulo-cancion { font-style: italic; font-size: 1.8rem; font-weight: 700; }
+        .artista-cancion { color: #c4b5fd; letter-spacing: 0.4px; }
+        .barra-relleno { background: linear-gradient(90deg, #a855f7, #f0abfc); box-shadow: 0 0 12px rgba(240, 171, 252, 0.7); }
+        .btn-play-pausa { background: linear-gradient(135deg, #c084fc, #7e22ce); border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.16), 0 12px 28px rgba(168, 85, 247, 0.55); }
+        .tarjeta-reproductor.reproduciendo .btn-play-pausa { animation: latidoPlay 1.8s ease-in-out infinite; }
+        @keyframes latidoPlay { 0%, 100% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.16), 0 12px 28px rgba(168, 85, 247, 0.55); } 50% { box-shadow: 0 0 0 14px rgba(240, 171, 252, 0.08), 0 12px 38px rgba(240, 171, 252, 0.7); } }
+
+        /* Momentos */
+        .tile-xbox { border-radius: 18px; border: 1px solid rgba(233, 213, 255, 0.3); }
+        .pie-tile-xbox strong { font-style: italic; font-size: 1.2rem; font-weight: 600; }
+        .badge-xbox { background: rgba(20, 8, 36, 0.7); border: 1px solid rgba(233, 213, 255, 0.4); backdrop-filter: blur(8px); border-radius: 999px; color: #f3e8ff; }
+        .btn-flecha-xbox { background: linear-gradient(135deg, rgba(64, 26, 104, 0.8), rgba(14, 8, 26, 0.9)); border: 1px solid rgba(233, 213, 255, 0.4); box-shadow: 0 0 22px rgba(168, 85, 247, 0.4); }
+        .info-seleccion-xbox { font-style: italic; font-size: 1.15rem; color: #d8b4fe; }
+
+        /* Mi Amor */
+        .tarjeta-amor img { border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.05), 0 22px 44px rgba(0, 0, 0, 0.65), 0 0 34px rgba(240, 171, 252, 0.28); transform: rotate(-2.5deg); transition: transform 0.4s ease; }
+        .tarjeta-amor img:hover { transform: rotate(0deg) scale(1.02); }
+        .intro-mi-amor { font-size: 1.3rem; font-style: italic; color: #e9d5ff; line-height: 1.5; }
+        .caja-razon-amor { background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(244, 114, 182, 0.1)); border: 1px solid rgba(244, 171, 252, 0.4); }
+        .etiqueta-razon { color: #f0abfc; letter-spacing: 0.06em; font-weight: 700; }
+        .etiqueta-razon::before { content: "♥ "; }
+        .texto-razon { font-style: italic; font-size: 1.6rem; font-weight: 500; line-height: 1.35; color: #ffffff; }
+        .btn-razon { border-radius: 999px; padding: 9px 16px; background: linear-gradient(135deg, rgba(64, 26, 104, 0.7), rgba(14, 8, 26, 0.9)); border: 1px solid rgba(233, 213, 255, 0.35); }
+
+        /* Pensamientos */
+        .carta { position: relative; text-align: center; padding-top: 58px; }
+        .carta::before { content: "❝"; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 3.6rem; line-height: 1; color: #f0abfc; opacity: 0.55; font-family: Georgia, serif; }
+        .carta, .carta p { font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.8; color: #f5ecff; }
+
+        /* Tiempo */
+        .tarjeta-tiempo > p { font-style: italic; font-size: 1.45rem; color: #e9d5ff; }
+        .bloque-tiempo { background: linear-gradient(160deg, rgba(168, 85, 247, 0.24), rgba(88, 28, 135, 0.12)); border: 1px solid rgba(233, 213, 255, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 24px rgba(0, 0, 0, 0.35); }
+        .bloque-tiempo span { font-size: 3rem; font-weight: 600; line-height: 1.05; }
+        .contador-numeros .bloque-tiempo:last-child span { color: #f0abfc; text-shadow: 0 0 18px rgba(240, 171, 252, 0.8); }
+
+        /* Lista de canciones */
+        .item-cancion { background: linear-gradient(135deg, rgba(48, 22, 80, 0.55), rgba(14, 8, 26, 0.8)); border: 1px solid rgba(233, 213, 255, 0.25); }
+        .item-cancion.activa { background: linear-gradient(90deg, rgba(168, 85, 247, 0.4), rgba(112, 26, 117, 0.5)); border-color: rgba(240, 171, 252, 0.7); }
+        .datos-cancion-lista strong { font-size: 1.3rem; font-style: italic; font-weight: 700; }
+        .estado-cancion { color: #f0abfc; font-weight: 600; }
+
+        @media (max-width: 850px) { .btn-arco { font-size: 1.05rem; padding-left: 8px; padding-right: 8px; } }
+
+        @media (prefers-reduced-motion: reduce) { .tarjeta-reproductor.reproduciendo .btn-play-pausa { animation: none; } }
+
+        /* Momento en video */
+        .tile-xbox video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; pointer-events: none; }
+        .tile-xbox.expandida video { width: auto; height: auto; max-width: 66vw; max-height: 58vh; object-fit: contain; pointer-events: auto; }
+        .tile-xbox.es-video .badge-xbox::after { content: " ▶"; }
+    </style>
+
+    <style id="movil">
+        /* =========================================================
+           OPTIMIZACIÓN PARA CELULAR (solo CSS: misma estructura, ids y rutas)
+           ========================================================= */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { height: 100vh; height: 100dvh; width: 100%; -webkit-tap-highlight-color: transparent; }
+        button { touch-action: manipulation; }
+        .escena-candado, .bloque-fecha { flex-shrink: 0; }
+
+        @media (max-width: 850px) {
+
+            /* ---------- Fondo más ligero ---------- */
+            .orbe { filter: blur(70px); }
+            .orbe-1 { width: 300px; height: 300px; top: -90px; right: -90px; }
+            .orbe-2 { width: 280px; height: 280px; bottom: -100px; left: -90px; }
+            .rejilla-sutil { background-size: 38px 38px; }
+
+            /* ---------- 1. Pantalla del candado ---------- */
+            #pantalla-candado {
+                justify-content: safe center;
+                overflow-y: auto;
+                overflow-x: hidden;
+                padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+            }
+            .halo-candado { width: 300px; height: 300px; }
+
+            /* El candado + llave se escalan según el ancho y el alto de la pantalla */
+            .escena-candado {
+                --esc-w: 1;
+                --esc-h: 1;
+                --esc: min(var(--esc-w), var(--esc-h));
+                transform: scale(var(--esc));
+                margin: calc(315px * (var(--esc) - 1) / 2) calc(390px * (var(--esc) - 1) / 2);
+            }
+
+            .bloque-fecha { width: 100%; max-width: 360px; padding: 0 6px; gap: 8px; margin-top: 0; }
+            .zona-entrada { gap: 12px; max-height: 320px; }
+            .pregunta-fecha { font-size: clamp(1.6rem, 7.2vw, 2rem); line-height: 1.15; text-wrap: balance; }
+            .campos-fecha { gap: 6px; }
+            .campos-fecha input { width: 60px; height: 54px; padding: 0; font-size: 1.35rem; border-radius: 14px; }
+            .campos-fecha input#f-anio { width: 84px; }
+            .btn-fecha { min-width: 210px; padding: 13px 36px; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.3px; }
+            .texto-candado { font-size: 0.78rem; letter-spacing: 1.4px; line-height: 1.5; margin-top: 8px; padding: 0 6px; text-align: center; }
+
+            /* ---------- 2. Menú + reproductor (mismo orden: reproductor arriba, botones abajo) ---------- */
+            #vista-menu {
+                flex-direction: column;
+                justify-content: safe center;
+                align-items: center;
+                gap: 16px;
+                padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            .zona-reproductor { order: 1; width: 100%; flex-shrink: 0; }
+            .menu-circular {
+                order: 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                flex-shrink: 0;
+            }
+            #vista-menu .item-arco { transform: translateY(18px); }
+            #vista-menu.animado .item-arco { transform: none; }
+            .item-arco { min-width: 0; }
+            .btn-arco, .pos-1, .pos-2, .pos-3, .pos-4 {
+                width: 100%;
+                padding: 12px 6px;
+                font-size: clamp(1.02rem, 4.5vw, 1.2rem);
+                letter-spacing: 0;
+                text-align: center;
+                white-space: nowrap;
+            }
+
+            .tarjeta-reproductor { width: 100%; max-width: 400px; padding: 20px 20px 22px; border-radius: 28px; }
+            .contenedor-foto-cancion {
+                width: min(70vw, 34vh, 245px); height: min(70vw, 34vh, 245px);
+                width: min(70vw, 34dvh, 245px); height: min(70vw, 34dvh, 245px);
+                border-radius: 22px;
+            }
+            .cabecera-cancion { margin-top: 14px; }
+            .titulo-cancion { font-size: 1.55rem; line-height: 1.15; }
+            .artista-cancion { margin-bottom: 12px; }
+            .progreso-contenedor { margin-bottom: 14px; }
+            .controles-audio { gap: 30px; }
+            .btn-control { font-size: 1.6rem; padding: 6px; }
+            .btn-play-pausa { width: 60px; height: 60px; }
+
+            /* ---------- 3. Vistas secundarias ---------- */
+            .btn-volver {
+                top: calc(env(safe-area-inset-top, 0px) + 12px);
+                left: 12px;
+                padding: 8px 16px;
+                font-size: 0.92rem;
+            }
+            .vista-secundaria {
+                justify-content: safe center;
+                padding: calc(env(safe-area-inset-top, 0px) + 60px) 16px calc(env(safe-area-inset-bottom, 0px) + 22px);
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            h1 { font-size: clamp(1.7rem, 7.4vw, 2.3rem); margin-bottom: 12px; padding: 0 6px; line-height: 1.15; }
+            h1::after { margin-top: 4px; font-size: 0.7rem; }
+
+            /* Momentos: se desliza con el dedo; las flechas pasan debajo */
+            .xbox-carril-controles { flex-wrap: wrap; gap: 4px 30px; }
+            .xbox-fila-horizontal {
+                order: -1;
+                flex: 1 1 100%;
+                width: 100%;
+                min-width: 0;
+                position: relative;
+                gap: 16px;
+                padding: 34px calc(50% - min(32vw, 120px));
+                -webkit-overflow-scrolling: touch;
+            }
+            .btn-flecha-xbox { width: 46px; height: 46px; font-size: 1.05rem; }
+            .tile-xbox { flex: 0 0 min(64vw, 240px); height: min(82vw, 308px); border-radius: 18px; }
+            .tile-xbox.expandida { margin: 0 10px; }
+            .tile-xbox.expandida img,
+            .tile-xbox.expandida video { max-width: calc(100vw - 66px); max-height: 52vh; max-height: 52dvh; }
+            .info-seleccion-xbox { font-size: 1.05rem; padding: 0 10px; line-height: 1.3; }
+
+            /* Mi Amor */
+            .tarjeta-amor { flex-direction: column; text-align: center; padding: 20px 18px; gap: 16px; border-radius: 24px; }
+            .tarjeta-amor img { width: min(46vw, 170px); height: auto; aspect-ratio: 240 / 295; }
+            .contenido-mi-amor { width: 100%; gap: 12px; }
+            .intro-mi-amor { font-size: 1.15rem; line-height: 1.4; }
+            .caja-razon-amor { min-height: 140px; padding: 16px 16px; border-radius: 16px; }
+            .texto-razon { font-size: 1.3rem; line-height: 1.3; }
+            .controles-razones { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .puntos-razones { grid-column: 1 / -1; order: -1; max-width: 100%; gap: 7px; padding-bottom: 2px; }
+            .btn-razon { padding: 10px 6px; font-size: 0.86rem; white-space: nowrap; }
+
+            /* Mis Pensamientos */
+            .carta { padding: 52px 22px 28px; border-radius: 24px; }
+            .carta, .carta p { font-size: clamp(1.12rem, 4.6vw, 1.35rem); line-height: 1.65; }
+            .carta::before { font-size: 3rem; }
+
+            /* Tiempo juntos: 2 x 2 */
+            .tarjeta-tiempo { padding: 28px 18px; border-radius: 24px; width: 100%; max-width: 420px; }
+            .tarjeta-tiempo > p { font-size: 1.25rem; line-height: 1.3; }
+            .contador-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+            .bloque-tiempo { min-width: 0; padding: 16px 8px; border-radius: 16px; }
+            .bloque-tiempo span { font-size: 2.7rem; }
+
+            /* Elegir canción */
+            .lista-canciones { gap: 10px; padding: 4px; }
+            .item-cancion { padding: 10px 14px; gap: 12px; border-radius: 16px; }
+            .mini-portada-lista { width: 46px; height: 46px; }
+            .datos-cancion-lista strong { font-size: 1.2rem; }
+            .estado-cancion { font-size: 0.82rem; }
+        }
+
+        /* Tamaño del candado según el ancho */
+        @media (max-width: 480px) { .escena-candado { --esc-w: 0.92; } }
+        @media (max-width: 400px) { .escena-candado { --esc-w: 0.86; } }
+        @media (max-width: 360px) { .escena-candado { --esc-w: 0.8; } }
+        @media (max-width: 330px) { .escena-candado { --esc-w: 0.72; } }
+
+        /* ... y según el alto (teclado, pantallas cortas) */
+        @media (max-width: 850px) and (max-height: 700px) { .escena-candado { --esc-h: 0.92; } }
+        @media (max-width: 850px) and (max-height: 640px) { .escena-candado { --esc-h: 0.82; } }
+        @media (max-width: 850px) and (max-height: 580px) { .escena-candado { --esc-h: 0.7; } }
+        @media (max-width: 850px) and (max-height: 520px) { .escena-candado { --esc-h: 0.58; } }
+
+        @media (max-width: 360px) {
+            .tarjeta-reproductor { padding: 16px 16px 18px; }
+            .bloque-tiempo span { font-size: 2.3rem; }
+            .btn-razon { font-size: 0.8rem; }
+        }
+
+        /* Celular horizontal */
+        @media (max-width: 950px) and (orientation: landscape) and (max-height: 520px) {
+            #pantalla-candado { flex-direction: row; justify-content: center; gap: 4px; }
+            .escena-candado { --esc-h: 0.68; }
+            .bloque-fecha { max-width: 330px; }
+            .pregunta-fecha { font-size: 1.5rem; }
+            #vista-menu { flex-direction: row; gap: 18px; }
+            .zona-reproductor { width: auto; flex: 0 1 360px; }
+            .menu-circular { width: 230px; grid-template-columns: 1fr; }
+            .contenedor-foto-cancion { width: min(34vw, 40vh, 150px); height: min(34vw, 40vh, 150px); width: min(34vw, 40dvh, 150px); height: min(34vw, 40dvh, 150px); }
+            .tarjeta-reproductor { padding: 14px 16px; }
+            .tile-xbox.expandida img, .tile-xbox.expandida video { max-height: 56dvh; }
+            .vista-secundaria { padding-top: 56px; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <audio id="reproductor-audio"></audio>
+
+    <div class="fondo-ambiental" id="fondo-ambiental">
+        <div class="rejilla-sutil"></div>
+        <div class="orbe orbe-1"></div>
+        <div class="orbe orbe-2"></div>
+    </div>
+
+    <!-- =========================================================
+         1. PANTALLA INICIAL: CANDADO CORAZÓN MUY DETALLADO + LLAVE
+         ========================================================= -->
+    <div id="pantalla-candado">
+        <div class="halo-candado"></div>
+        <div class="flash-apertura" id="flash-apertura"></div>
+
+        <div class="escena-candado" id="escena-candado">
+            <svg class="svg-candado" viewBox="0 0 260 270" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <path id="corazonForma" d="M 130 248 C 130 248 26 184 26 112 C 26 74 55 52 86 52 C 107 52 122 63 130 78 C 138 63 153 52 174 52 C 205 52 234 74 234 112 C 234 184 130 248 130 248 Z"/>
+                    <clipPath id="clipCorazon"><use href="#corazonForma"/></clipPath>
+                    <path id="volutaIzq" d="M 96 88 C 76 78 52 92 56 114 C 59 130 80 132 84 118 C 87 108 76 102 70 109 M 58 138 C 62 160 84 178 108 190 M 74 160 C 70 152 74 146 82 148"/>
+                    <g id="tornillo"><circle r="4.5" fill="url(#remacheGrad)" stroke="#f3e8ff" stroke-width="0.8"/><path d="M -2.6 -0.6 L 2.6 0.6" stroke="#2e1065" stroke-width="1.1" stroke-linecap="round"/></g>
+                    <linearGradient id="cuerpoCorazonGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="28%" stop-color="#9333ea"/><stop offset="65%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#1b0730"/></linearGradient>
+                    <linearGradient id="bordeMetal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#d8b4fe"/><stop offset="50%" stop-color="#7e22ce"/><stop offset="75%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#581c87"/></linearGradient>
+                    <radialGradient id="caraGrad" cx="32%" cy="26%" r="85%"><stop offset="0%" stop-color="#f5e9ff"/><stop offset="30%" stop-color="#c084fc"/><stop offset="62%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#3b0764"/></radialGradient>
+                    <linearGradient id="arcoMetalGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#581c87"/><stop offset="22%" stop-color="#f3e8ff"/><stop offset="50%" stop-color="#a855f7"/><stop offset="78%" stop-color="#ffffff"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>
+                    <radialGradient id="cerraduraGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#c084fc"/><stop offset="78%" stop-color="#6b21a8"/><stop offset="100%" stop-color="#22084d"/></radialGradient>
+                    <linearGradient id="brilloDiagonal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/><stop offset="45%" stop-color="#e9d5ff" stop-opacity="0.16"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+                    <radialGradient id="remacheGrad" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#d8b4fe"/><stop offset="100%" stop-color="#581c87"/></radialGradient>
+                    <linearGradient id="gemaGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fdf4ff"/><stop offset="35%" stop-color="#f0abfc"/><stop offset="70%" stop-color="#c026d3"/><stop offset="100%" stop-color="#701a75"/></linearGradient>
+                    <linearGradient id="brilloBarrido" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.6"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                    <filter id="glowGema" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter>
+                </defs>
+
+                <g id="arco-candado">
+                    <path d="M 76 106 L 76 68 C 76 34 102 14 130 14 C 158 14 184 34 184 68 L 184 106" fill="none" stroke="url(#arcoMetalGrad)" stroke-width="19" stroke-linecap="round"/>
+                    <path d="M 76 106 L 76 68 C 76 34 102 14 130 14 C 158 14 184 34 184 68 L 184 106" fill="none" stroke="rgba(30,5,60,0.5)" stroke-width="19" stroke-dasharray="1.6 6"/>
+                    <path d="M 76 106 L 76 68 C 76 34 102 14 130 14 C 158 14 184 34 184 68 L 184 106" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="65" y="96" width="22" height="10" rx="4" fill="#3b0764" stroke="#e9d5ff" stroke-width="1.5"/>
+                    <rect x="173" y="96" width="22" height="10" rx="4" fill="#3b0764" stroke="#e9d5ff" stroke-width="1.5"/>
+                </g>
+
+                <use href="#corazonForma" fill="url(#cuerpoCorazonGrad)" stroke="url(#bordeMetal)" stroke-width="4"/>
+                <use href="#corazonForma" transform="translate(130 150) scale(0.93) translate(-130 -150)" fill="none" stroke="#f3e8ff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.01 7.8"/>
+                <use href="#corazonForma" transform="translate(130 150) scale(0.85) translate(-130 -150)" fill="url(#caraGrad)" stroke="#e9d5ff" stroke-width="1.8"/>
+                <use href="#corazonForma" transform="translate(130 150) scale(0.78) translate(-130 -150)" fill="none" stroke="rgba(59,7,100,0.6)" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+                <g fill="none" stroke-width="2.2" stroke-linecap="round">
+                    <use href="#volutaIzq" transform="translate(0.9 0.9)" stroke="#f3e8ff" opacity="0.55"/>
+                    <use href="#volutaIzq" stroke="#3b0764" opacity="0.75"/>
+                    <g transform="translate(260 0) scale(-1 1)">
+                        <use href="#volutaIzq" transform="translate(0.9 0.9)" stroke="#f3e8ff" opacity="0.55"/>
+                        <use href="#volutaIzq" stroke="#3b0764" opacity="0.75"/>
+                    </g>
+                </g>
+
+                <path d="M 48 92 C 62 66 96 62 118 82 L 75 165 C 52 145 42 118 48 92 Z" fill="url(#brilloDiagonal)"/>
+                <path d="M 50 106 C 50 84 68 70 92 70" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+
+                <circle cx="130" cy="97" r="13" fill="#e879f9" opacity="0.7" filter="url(#glowGema)"/>
+                <path d="M 130 86 L 142 94 L 138 108 L 122 108 L 118 94 Z" fill="#3b0764" stroke="#f3e8ff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 130 90 L 139 96 L 135 105 L 125 105 L 121 96 Z" fill="url(#gemaGrad)"/>
+                <path d="M 121 96 L 139 96 M 130 90 L 128 105 M 130 90 L 133 105 M 121 96 L 126 105 M 139 96 L 134 105" stroke="rgba(255,255,255,0.55)" stroke-width="0.8" fill="none"/>
+
+                <use href="#tornillo" x="64" y="94"/>
+                <use href="#tornillo" x="196" y="94"/>
+                <use href="#tornillo" x="88" y="192"/>
+                <use href="#tornillo" x="172" y="192"/>
+                <use href="#tornillo" x="130" y="216"/>
+
+                <circle cx="130" cy="144" r="36" fill="#1b0730" stroke="url(#bordeMetal)" stroke-width="2"/>
+                <circle cx="130" cy="144" r="33" fill="none" stroke="#e9d5ff" stroke-width="5" stroke-dasharray="4.2 3.2" opacity="0.9"/>
+                <circle cx="130" cy="144" r="29" fill="#120621" stroke="#e9d5ff" stroke-width="2.6"/>
+                <circle cx="130" cy="144" r="23.5" fill="url(#cerraduraGrad)"/>
+                <circle cx="130" cy="144" r="19" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 3.5"/>
+
+                <g id="nucleo-cerradura">
+                    <circle cx="130" cy="139" r="7.5" fill="#080310"/>
+                    <polygon points="125,142 135,142 138,157 122,157" fill="#080310"/>
+                    <line x1="125" y1="145" x2="135" y2="145" stroke="#e9d5ff" stroke-width="1.6" opacity="0.85"/>
+                </g>
+
+                <g clip-path="url(#clipCorazon)">
+                    <g>
+                        <rect x="-60" y="30" width="34" height="240" fill="url(#brilloBarrido)" transform="skewX(-18)"/>
+                        <animateTransform attributeName="transform" type="translate" values="0 0;330 0;330 0" keyTimes="0;0.35;1" dur="5.5s" repeatCount="indefinite"/>
+                    </g>
+                </g>
+
+                <path class="destello" d="M 52 72 L 55 79 L 62 82 L 55 85 L 52 92 L 49 85 L 42 82 L 49 79 Z" fill="#ffffff"/>
+                <path class="destello destello-2" d="M 206 76 L 208 82 L 214 84 L 208 86 L 206 92 L 204 86 L 198 84 L 204 82 Z" fill="#f3e8ff"/>
+                <path class="destello destello-3" d="M 168 118 L 170 122 L 174 124 L 170 126 L 168 130 L 166 126 L 162 124 L 166 122 Z" fill="#ffffff"/>
+                <path class="destello destello-4" d="M 102 184 L 104 188 L 108 190 L 104 192 L 102 196 L 100 192 L 96 190 L 100 188 Z" fill="#e9d5ff"/>
+                <path class="destello destello-3" d="M 238 160 L 240 166 L 246 168 L 240 170 L 238 176 L 236 170 L 230 168 L 236 166 Z" fill="#ffffff"/>
+                <path class="destello destello-2" d="M 24 150 L 26 155 L 31 157 L 26 159 L 24 164 L 22 159 L 17 157 L 22 155 Z" fill="#f3e8ff"/>
+            </svg>
+
+            <div class="llave-wrapper" id="llave-wrapper">
+                <svg class="svg-llave" viewBox="0 0 126 48" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="metalLlave" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#f3e8ff"/><stop offset="68%" stop-color="#a855f7"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient>
+                        <radialGradient id="gemaLlave" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#fdf4ff"/><stop offset="45%" stop-color="#e879f9"/><stop offset="100%" stop-color="#86198f"/></radialGradient>
+                        <path id="llaveCorazon" d="M 101 41 C 101 41 83 30 83 19 C 83 11 89 7 94.5 7 C 98 7 100.5 9.5 101 12 C 101.5 9.5 104 7 107.5 7 C 113 7 119 11 119 19 C 119 30 101 41 101 41 Z"/>
+                    </defs>
+                    <path d="M 2 24 L 14 19 L 14 29 Z" fill="#f3e8ff"/>
+                    <rect x="14" y="21" width="66" height="6" rx="2.5" fill="url(#metalLlave)"/>
+                    <line x1="18" y1="23" x2="62" y2="23" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M 20 27 L 20 40 L 26 40 L 26 34 L 32 34 L 32 38 L 38 38 L 38 31 L 46 31 L 46 41 L 54 41 L 54 33 L 58 33 L 58 27 Z" fill="url(#metalLlave)" stroke="#e9d5ff" stroke-width="0.6" stroke-linejoin="round"/>
+                    <rect x="62" y="18" width="4" height="12" rx="1.5" fill="url(#metalLlave)" stroke="#e9d5ff" stroke-width="0.8"/>
+                    <rect x="69" y="19.5" width="3.5" height="9" rx="1.5" fill="url(#metalLlave)" stroke="#e9d5ff" stroke-width="0.8"/>
+                    <rect x="78" y="16" width="7" height="16" rx="2" fill="#3b0764" stroke="#e9d5ff" stroke-width="1.5"/>
+                    <g transform="rotate(90 101 24)">
+                        <use href="#llaveCorazon" fill="url(#metalLlave)" stroke="#ffffff" stroke-width="1.2"/>
+                        <use href="#llaveCorazon" transform="translate(101 24) scale(0.7) translate(-101 -24)" fill="#3b0764" stroke="#e9d5ff" stroke-width="1.2"/>
+                        <use href="#llaveCorazon" transform="translate(101 24) scale(0.86) translate(-101 -24)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.01 3.6" opacity="0.9"/>
+                        <circle cx="101" cy="22" r="3.6" fill="url(#gemaLlave)" stroke="#fdf4ff" stroke-width="0.8"/>
+                    </g>
+                    <circle cx="123" cy="24" r="2.4" fill="none" stroke="#f3e8ff" stroke-width="1.4"/>
+                </svg>
+            </div>
+        </div>
+        <div class="bloque-fecha" id="bloque-fecha">
+            <div class="zona-entrada">
+                <p class="pregunta-fecha">¿Cuándo nos hicimos novios?</p>
+                <div class="campos-fecha" id="campos-fecha">
+                    <input id="f-dia" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off" aria-label="Día">
+                    <span>/</span>
+                    <input id="f-mes" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off" aria-label="Mes">
+                    <span>/</span>
+                    <input id="f-anio" type="text" inputmode="numeric" maxlength="4" placeholder="AA" autocomplete="off" aria-label="Año">
+                </div>
+                <button class="btn-fecha" id="btn-fecha" type="button" onclick="intentarFecha()">Abrir</button>
+            </div>
+            <p class="texto-candado" id="texto-candado">Escribe la fecha para abrir el candado</p>
+        </div>
+    </div>
+
+    <button class="btn-volver" id="btn-volver" onclick="mostrarVista('vista-menu')">
+        ← Volver
+    </button>
+
+    <!-- =========================================================
+         2. CONTENIDO PRINCIPAL
+         ========================================================= -->
+    <div id="contenedor-principal">
+
+        <div id="vista-menu" class="vista activa">
+            <div class="menu-circular">
+                <div class="arco-abierto"></div>
+
+                <div class="item-arco">
+                    <button class="btn-arco pos-1" onclick="mostrarVista('vista-momentos')">
+                        <span>Momentos</span>
+                    </button>
+                </div>
+                <div class="item-arco">
+                    <button class="btn-arco pos-2" onclick="mostrarVista('vista-mi-amor')">
+                        <span>Mi Amor</span>
+                    </button>
+                </div>
+                <div class="item-arco">
+                    <button class="btn-arco pos-3" onclick="mostrarVista('vista-pensamientos')">
+                        <span>Mis Pensamientos</span>
+                    </button>
+                </div>
+                <div class="item-arco">
+                    <button class="btn-arco pos-4" onclick="mostrarVista('vista-tiempo')">
+                        <span>Tiempo</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="zona-reproductor">
+                <div class="tarjeta-reproductor" id="tarjeta-reproductor">
+                    <div class="contenedor-foto-cancion" onclick="mostrarVista('vista-musica')" title="Toca para elegir otra canción">
+                        <img src="portada1.jpg" alt="Portada Canción" id="foto-portada"
+                             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23160c26%22/><text x=%2250%%22 y=%2252%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2276%22 fill=%22%23d8b4fe%22>♫</text></svg>'">
+                        <div class="etiqueta-tocar">Toca para elegir canción</div>
+                    </div>
+
+                    <div class="cabecera-cancion">
+                        <div class="ecualizador" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="titulo-cancion" id="titulo-actual">Canción 1</div>
+                    </div>
+                    <div class="artista-cancion" id="artista-actual">Artista 1</div>
+
+                    <div class="progreso-contenedor">
+                        <div class="barra-fondo" id="barra-progreso" onclick="adelantarCancion(event)">
+                            <div class="barra-relleno" id="barra-relleno"></div>
+                        </div>
+                        <div class="tiempos-cancion">
+                            <span id="tiempo-actual">0:00</span>
+                            <span id="tiempo-total">0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="controles-audio">
+                        <button class="btn-control" onclick="cancionAnterior()" title="Anterior">⏮</button>
+                        <button class="btn-play-pausa" id="btn-play" onclick="alternarPlayPausa()" title="Play / Pausa">▶</button>
+                        <button class="btn-control" onclick="cancionSiguiente()" title="Siguiente">⏭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO: MOMENTOS (22 FOTOS) -->
+        <div id="vista-momentos" class="vista vista-secundaria">
+            <h1>Nuestros Momentos (22)</h1>
+            <div class="xbox-wrapper">
+                <div class="xbox-carril-controles">
+                    <button class="btn-flecha-xbox" onclick="desplazarXbox(-1)" title="Anterior">◀</button>
+                    <div class="xbox-fila-horizontal" id="fila-xbox"></div>
+                    <button class="btn-flecha-xbox" onclick="desplazarXbox(1)" title="Siguiente">▶</button>
+                </div>
+                <div class="info-seleccion-xbox" id="info-seleccion-xbox">
+                    Desliza suavemente y haz clic en una foto para verla completa
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO: MI AMOR (18 RAZONES POR QUÉ LA AMO) -->
+        <div id="vista-mi-amor" class="vista vista-secundaria">
+            <h1>Para Ti, Mi Amor</h1>
+            <div class="tarjeta-amor">
+                <img src="mi_amor1.jpg" alt="Mi Amor"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23160c26%22/><text x=%2250%%22 y=%2252%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2248%22 fill=%22%23d8b4fe%22>♥</text></svg>'">
+
+                <div class="contenido-mi-amor">
+                    <p class="intro-mi-amor">
+                        Eres lo mejor que me ha pasado. Aquí tienes <strong>18 razones</strong> por las que te amo:
+                    </p>
+
+                    <div class="caja-razon-amor" id="caja-razon-amor">
+                        <span class="etiqueta-razon" id="etiqueta-razon">Razón #1 de 18</span>
+                        <p class="texto-razon" id="texto-razon"></p>
+                    </div>
+
+                    <div class="controles-razones">
+                        <button type="button" class="btn-razon" onclick="cambiarRazonAmor(-1)" title="Razón anterior">◀ Anterior</button>
+                        <div class="puntos-razones" id="puntos-razones"></div>
+                        <button type="button" class="btn-razon" onclick="razonAleatoriaAmor()" title="Razón al azar">🎲 Azar</button>
+                        <button type="button" class="btn-razon" onclick="cambiarRazonAmor(1)" title="Siguiente razón">Siguiente ▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="vista-pensamientos" class="vista vista-secundaria">
+            <h1>Mis Pensamientos</h1>
+            <div class="carta">
+                <p>
+                    A veces me detengo a pensar en todo lo que hemos vivido y me doy cuenta de lo afortunado que soy de tenerte.<br><br>
+                    No importa qué tan difícil sea el día, escuchar tu voz o ver una foto tuya cambia por completo mi mundo.<br><br>
+                    Siempre voy a estar aquí para ti.
+                </p>
+            </div>
+        </div>
+
+        <div id="vista-tiempo" class="vista vista-secundaria">
+            <h1>Nuestro Tiempo Juntos</h1>
+            <div class="tarjeta-tiempo">
+                <p style="font-size: 1.15rem; color: var(--lila-neon);">Cada segundo a tu lado cuenta</p>
+                <div class="contador-numeros">
+                    <div class="bloque-tiempo"><span id="dias">0</span>Días</div>
+                    <div class="bloque-tiempo"><span id="horas">0</span>Horas</div>
+                    <div class="bloque-tiempo"><span id="minutos">0</span>Min</div>
+                    <div class="bloque-tiempo"><span id="segundos">0</span>Seg</div>
+                </div>
+                <p style="color: var(--texto-suave);">Y todos los que nos faltan por vivir...</p>
+            </div>
+        </div>
+
+        <div id="vista-musica" class="vista vista-secundaria">
+            <h1>Elige una Canción</h1>
+            <div class="lista-canciones" id="contenedor-playlist"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // =========================================================
+        // CONFIGURACIÓN PERSONALIZABLE (22 FOTOS, 18 RAZONES Y 5 CANCIONES)
+        // =========================================================
+        // Contador: 51 semanas, 3 días, 11 h, 8 min y 10 s al momento del ajuste, y sigue contando
+        const FECHA_INICIO = new Date("2025-12-06T10:00:20");
+
+        // Las 22 fotos apuntan a assets/momentos1.jpg ... assets/.jpg
+        // Momentos que son VIDEO: número del momento -> archivo (cambia la extensión si es otra: .mov, .webm...)
+        const VIDEOS_MOMENTOS = { 4: "momentos4.mp4" };
+        const esVideo = (ruta) => /\.(mp4|webm|mov|m4v|ogg)$/i.test(ruta);
+const FECHAS_MOMENTOS = [
+    "13 de noviembre, 2026",   // momento1
+    "26 de noviembre, 2026",  // momento2
+    " 13 de noviembre",  // momento3
+    "13 de noviembre",  // moment4
+    "29 de octubre, 2026",   // momento5
+    "29 de octubre, 2026",  // momento6
+    "8 de noviembre",  // momento7
+    "29 de octubre",  // moment8
+    "27 de octubre, 2026",   // momento9
+    "27 de octubre, 2026",  // momento10
+    "1 de octubre",  // momento11
+    "27 de noviembre",  // moment12
+    "29 de septiembre, 2026",   // momento13
+    "25 de septiembre, 2026",  // momento14
+    "25 de septiembre, 2026",  // momento15
+    "7 de septiembre 2026",  // moment16
+    "7 de septiembre 2026",  // momento17
+    " 5 de agosto",  // momento18
+    "4 de septiembre",  // moment19
+    " 18 de julio, 2026",   // momento20
+    "5 de agosto, 2026",  // momento21
+    " 8 de junio",  // momento22
+    ];
+   
+
+const FOTOS_MOMENTOS = Array.from({ length: 22 }, (_, i) => ({
+    archivo: VIDEOS_MOMENTOS[i + 1] || `momentos${i + 1}.jpg`,
+    titulo: `Recuerdo #${i + 1}`,
+    fecha: FECHAS_MOMENTOS[i] || "Fecha por definir"
+}));
+
+        // 18 razones por las que la amo (edítalas a tu gusto)
+        const RAZONES_POR_QUE_TE_AMO = [
+            "Por la forma en que iluminas mis días apenas sonríes.",
+            "Por hacer que hasta los momentos más simples se sientan especiales.",
+            "Por escucharme y entenderme como nadie más lo hace.",
+            "Por tu paciencia, tu cariño y la paz que me transmites.",
+            "Por cada risa compartida que se me queda grabada.",
+            "Por la manera tan grandiosa en la que eres tú misma.",
+            "Por apoyarme y motivarme cuando más lo necesito.",
+            "Por hacerme sentir en casa sin importar dónde estemos.",
+            "Por tus detalles, los grandes y los pequeñitos de cada día.",
+            "Por cómo me miras con esos ojitos y haces que todo el ruido desaparezca.",
+            "Por las pláticas largas que se pasan volando pero no quiero que nunca acaben.",
+            "Por tu corazóncito de pollito que me hace muchos pucheros.",
+            "Por convertir cualquier día pesado en algo que vale la pena.",
+            "Por los planes que tenemos y los recuerdos que ya construimos.",
+            "Por tu voz, que siempre logra tranquilizarme.",
+            "Por crecer juntos y aprender a querernos mejor cada día.",
+            "Por ser mi persona favorita en todo el mundo.",
+            "Porque contigo quiero seguir sumando días, meses y años."
+        ];
+
+        // Cambia "archivo" por el nombre exacto de cada canción dentro de assets/
+        const playlist = [
+            { titulo: "si supieras ", artista: "Kevin Karl", archivo: "cancion1.mp3", portada: "portada1.jpg" },
+            { titulo: "bemaste", artista: "tiago pzk", archivo: "cancion2.mp3", portada: "portada2.jpg" },
+            { titulo: "por ti", artista: "3 AM", archivo: "cancion3.mp3", portada: "portada3.jpg" },
+            { titulo: "Cant Help Falling in Love", artista: "Elvis Presley", archivo: "cancion4.mp3", portada: "portada4.jpg" },
+            { titulo: "stand by me", artista: "Ben E. King", archivo: "cancion5.mp3", portada: "portada5.jpg" }
+        ];
+
+        // =========================================================
+        // LÓGICA DE LAS 18 RAZONES POR LAS QUE LA AMO
+        // =========================================================
+        let indiceRazonActual = 0;
+
+        function renderizarPuntosRazones() {
+            const contenedorPuntos = document.getElementById("puntos-razones");
+            if (!contenedorPuntos) return;
+
+            contenedorPuntos.innerHTML = RAZONES_POR_QUE_TE_AMO.map((_, idx) => `
+                <button type="button"
+                        class="punto-razon ${idx === indiceRazonActual ? 'activa' : ''}"
+                        onclick="irARazonAmor(${idx})"
+                        title="Razón ${idx + 1}"
+                        aria-label="Razón ${idx + 1}"></button>
+            `).join("");
+        }
+
+        function mostrarRazonAmor(idx) {
+            const etiqueta = document.getElementById("etiqueta-razon");
+            const texto = document.getElementById("texto-razon");
+            const caja = document.getElementById("caja-razon-amor");
+            if (!etiqueta || !texto || !caja) return;
+
+            indiceRazonActual = idx;
+            caja.classList.add("cambiando");
+            setTimeout(() => {
+                etiqueta.textContent = `Razón #${idx + 1} de ${RAZONES_POR_QUE_TE_AMO.length}`;
+                texto.textContent = RAZONES_POR_QUE_TE_AMO[idx];
+                renderizarPuntosRazones();
+                caja.classList.remove("cambiando");
+            }, 140);
+        }
+
+        function cambiarRazonAmor(direccion) {
+            const total = RAZONES_POR_QUE_TE_AMO.length;
+            const siguiente = (indiceRazonActual + direccion + total) % total;
+            mostrarRazonAmor(siguiente);
+        }
+
+        function razonAleatoriaAmor() {
+            const total = RAZONES_POR_QUE_TE_AMO.length;
+            if (total <= 1) return;
+            let aleatoria = indiceRazonActual;
+            while (aleatoria === indiceRazonActual) {
+                aleatoria = Math.floor(Math.random() * total);
+            }
+            mostrarRazonAmor(aleatoria);
+        }
+
+        function irARazonAmor(idx) {
+            mostrarRazonAmor(idx);
+        }
+
+        mostrarRazonAmor(0);
+
+        // =========================================================
+        // SELECTOR HORIZONTAL ESTILO XBOX 360 (22 FOTOS)
+        // =========================================================
+        const filaXbox = document.getElementById("fila-xbox");
+        const infoXbox = document.getElementById("info-seleccion-xbox");
+
+        let indiceEnfocado = 0;
+        let indiceExpandido = -1;
+
+        let scrollObjetivo = 0;
+        let scrollSuave = 0;
+        let animandoScroll = false;
+
+        function renderizarXbox360() {
+            const placeholderSVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 280'><rect width='220' height='280' fill='%23160c26'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='%23a855f7'>FOTO</text></svg>";
+
+            filaXbox.innerHTML = FOTOS_MOMENTOS.map((foto, idx) => `
+                <div class="tile-xbox ${idx === 0 ? 'enfocada' : ''} ${esVideo(foto.archivo) ? 'es-video' : ''}" data-index="${idx}" onclick="alternarExpansionFoto(${idx})">
+                    <span class="badge-xbox">#${idx + 1}/22</span>
+                    ${esVideo(foto.archivo)
+                        ? `<video src="${foto.archivo}#t=0.1" muted loop playsinline preload="metadata" onclick="event.stopPropagation()"></video>`
+                        : `<img src="${foto.archivo}" alt="${foto.titulo}" onerror="this.src='${placeholderSVG}'">`}
+                    <div class="pie-tile-xbox">
+                        <strong>${foto.titulo}</strong>
+                        <span class="fecha-tile-xbox">📅 ${foto.fecha}</span>
+                    </div>
+                </div>
+            `).join("");
+
+            actualizarEnfoqueCentral();
+        }
+
+        function iniciarBucleScroll() {
+            if (animandoScroll) return;
+            animandoScroll = true;
+
+            function paso() {
+                const diferencia = scrollObjetivo - scrollSuave;
+                if (Math.abs(diferencia) > 0.35) {
+                    scrollSuave += diferencia * 0.12;
+                    filaXbox.scrollLeft = scrollSuave;
+                    actualizarEnfoqueCentral();
+                    requestAnimationFrame(paso);
+                } else {
+                    scrollSuave = scrollObjetivo;
+                    filaXbox.scrollLeft = scrollSuave;
+                    actualizarEnfoqueCentral();
+                    animandoScroll = false;
+                }
+            }
+            requestAnimationFrame(paso);
+        }
+
+        function limitarScroll(valor) {
+            const maxScroll = filaXbox.scrollWidth - filaXbox.clientWidth;
+            return Math.max(0, Math.min(maxScroll, valor));
+        }
+
+        function actualizarEnfoqueCentral() {
+            const tiles = document.querySelectorAll(".tile-xbox");
+            if (!tiles.length) return;
+
+            const centroFila = filaXbox.scrollLeft + filaXbox.clientWidth / 2;
+            let mejorIdx = 0;
+            let menorDistancia = Infinity;
+
+            tiles.forEach((tile, idx) => {
+                const centroTile = tile.offsetLeft + tile.offsetWidth / 2;
+                const dist = Math.abs(centroFila - centroTile);
+                if (dist < menorDistancia) {
+                    menorDistancia = dist;
+                    mejorIdx = idx;
+                }
+            });
+
+            indiceEnfocado = mejorIdx;
+            tiles.forEach((t, i) => t.classList.toggle("enfocada", i === mejorIdx));
+
+            const actual = FOTOS_MOMENTOS[mejorIdx];
+            if (indiceExpandido !== -1) {
+                const exp = FOTOS_MOMENTOS[indiceExpandido];
+                infoXbox.innerHTML = `<strong>${exp.titulo}</strong> — ${exp.fecha} (Toca de nuevo para volver a su tamaño)`;
+            } else {
+                infoXbox.innerHTML = `<strong>${actual.titulo}</strong> — Toca la foto para verla completa`;
+            }
+        }
+
+        function centrarTarjeta(idx) {
+            const tile = filaXbox.children[idx];
+            if (!tile) return;
+            const destino = tile.offsetLeft - (filaXbox.clientWidth / 2) + (tile.offsetWidth / 2);
+            scrollSuave = filaXbox.scrollLeft;
+            scrollObjetivo = limitarScroll(destino);
+            iniciarBucleScroll();
+        }
+
+        function desplazarXbox(direccion) {
+            const nuevoIdx = Math.max(0, Math.min(FOTOS_MOMENTOS.length - 1, indiceEnfocado + direccion));
+            if (indiceExpandido !== -1) {
+                indiceExpandido = nuevoIdx;
+                aplicarEstadoExpandido();
+            }
+            centrarTarjeta(nuevoIdx);
+        }
+
+        function alternarExpansionFoto(idx) {
+            if (huboMovimiento) return;
+            indiceExpandido = (indiceExpandido === idx) ? -1 : idx;
+            aplicarEstadoExpandido();
+            setTimeout(() => centrarTarjeta(idx), 60);
+        }
+
+        function aplicarEstadoExpandido() {
+            const tiles = document.querySelectorAll(".tile-xbox");
+            tiles.forEach((tile, i) => {
+                const expandida = i === indiceExpandido;
+                tile.classList.toggle("expandida", expandida);
+
+                const video = tile.querySelector("video");
+                if (video) {
+                    video.controls = expandida;
+                    video.muted = !expandida;
+                    if (expandida) {
+                        // Pausa la música de fondo para que se escuche el video
+                        audio.pause();
+                        btnPlay.textContent = "▶";
+                        tarjetaReproductor.classList.remove("reproduciendo");
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                }
+            });
+            actualizarEnfoqueCentral();
+        }
+
+        filaXbox.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            if (!animandoScroll) {
+                scrollSuave = filaXbox.scrollLeft;
+                scrollObjetivo = scrollSuave;
+            }
+            const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            scrollObjetivo = limitarScroll(scrollObjetivo + delta * 1.15);
+            iniciarBucleScroll();
+        }, { passive: false });
+
+        let estaArrastrando = false, inicioX = 0, scrollInicial = 0, huboMovimiento = false, velocidadArrastre = 0, ultimoX = 0;
+
+        filaXbox.addEventListener("mousedown", (e) => {
+            estaArrastrando = true;
+            huboMovimiento = false;
+            animandoScroll = false;
+            filaXbox.classList.add("arrastrando");
+            inicioX = e.pageX;
+            ultimoX = e.pageX;
+            scrollInicial = filaXbox.scrollLeft;
+            velocidadArrastre = 0;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!estaArrastrando) return;
+            e.preventDefault();
+            const x = e.pageX;
+            if (Math.abs(x - inicioX) > 6) huboMovimiento = true;
+            velocidadArrastre = x - ultimoX;
+            ultimoX = x;
+            filaXbox.scrollLeft = scrollInicial - (x - inicioX) * 1.25;
+            actualizarEnfoqueCentral();
+        });
+
+        window.addEventListener("mouseup", () => {
+            if (!estaArrastrando) return;
+            estaArrastrando = false;
+            filaXbox.classList.remove("arrastrando");
+            scrollSuave = filaXbox.scrollLeft;
+            scrollObjetivo = limitarScroll(scrollSuave - velocidadArrastre * 8);
+            iniciarBucleScroll();
+        });
+
+        // Deslizar con el dedo (celular): actualiza la foto enfocada y la centra al terminar
+        let tocandoFila = false, temporizadorAjuste = null;
+        function programarAjusteTactil() {
+            clearTimeout(temporizadorAjuste);
+            temporizadorAjuste = setTimeout(() => {
+                if (!animandoScroll && !estaArrastrando && !tocandoFila) centrarTarjeta(indiceEnfocado);
+            }, 160);
+        }
+        filaXbox.addEventListener("touchstart", () => { tocandoFila = true; scrollSuave = scrollObjetivo = filaXbox.scrollLeft; }, { passive: true });
+        filaXbox.addEventListener("touchend", () => { tocandoFila = false; programarAjusteTactil(); }, { passive: true });
+        filaXbox.addEventListener("touchcancel", () => { tocandoFila = false; programarAjusteTactil(); }, { passive: true });
+        filaXbox.addEventListener("scroll", () => {
+            if (animandoScroll || estaArrastrando) return;
+            actualizarEnfoqueCentral();
+            programarAjusteTactil();
+        }, { passive: true });
+
+        renderizarXbox360();
+
+        // =========================================================
+        // PARTÍCULAS AMBIENTALES
+        // =========================================================
+        function crearParticulas() {
+            const fondo = document.getElementById("fondo-ambiental");
+            for (let i = 0; i < 24; i++) {
+                const p = document.createElement("div");
+                p.className = "particula";
+                const tam = Math.random() * 3.5 + 1.5;
+                p.style.width = `${tam}px`;
+                p.style.height = `${tam}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${Math.random() * 12 + 10}s`;
+                p.style.animationDelay = `${Math.random() * 10}s`;
+                fondo.appendChild(p);
+            }
+        }
+        crearParticulas();
+
+        // =========================================================
+        // SECUENCIA DE APERTURA DEL CANDADO CORAZÓN + NAVEGACIÓN
+        // =========================================================
+        const audio = document.getElementById("reproductor-audio");
+        const btnPlay = document.getElementById("btn-play");
+        const tarjetaReproductor = document.getElementById("tarjeta-reproductor");
+        const barraRelleno = document.getElementById("barra-relleno");
+        const tiempoActualEl = document.getElementById("tiempo-actual");
+        const tiempoTotalEl = document.getElementById("tiempo-total");
+
+        let indiceActual = 0;
+        let vistaActualId = "vista-menu";
+        let transicionEnCurso = false;
+        let candadoEnProceso = false;
+
+        cargarCancion(0, false);
+        renderizarPlaylist();
+
+        // Fecha que abre el candado (día, mes, año de 4 dígitos) y la pista que aparece tras 3 intentos fallidos
+        const FECHA_CLAVE = { dia: 5, mes: 5, anio: 2026 };
+        const PISTA_FECHA = "Pista: fue en mayo ✨";
+
+        let intentosFecha = 0;
+
+        (function configurarCamposFecha() {
+            const ids = ["f-dia", "f-mes", "f-anio"];
+            ids.forEach((id, i) => {
+                const el = document.getElementById(id);
+                el.addEventListener("focus", () => {
+                    if (window.matchMedia("(pointer: coarse)").matches) {
+                        setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 320);
+                    }
+                });
+                el.addEventListener("input", () => {
+                    el.value = el.value.replace(/\D/g, "");
+                    if (el.value.length === el.maxLength && i < 2) document.getElementById(ids[i + 1]).focus();
+                });
+                el.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") intentarFecha();
+                    if (e.key === "Backspace" && !el.value && i > 0) document.getElementById(ids[i - 1]).focus();
+                });
+            });
+        })();
+
+        function intentarFecha() {
+            if (candadoEnProceso) return;
+            const dia = document.getElementById("f-dia").value;
+            const mes = document.getElementById("f-mes").value;
+            const anio = document.getElementById("f-anio").value;
+            const bloque = document.getElementById("bloque-fecha");
+            const texto = document.getElementById("texto-candado");
+
+            if (!dia || !mes || !anio) {
+                texto.textContent = "Completa día, mes y año 💜";
+                return;
+            }
+
+            const correcta = Number(dia) === FECHA_CLAVE.dia && Number(mes) === FECHA_CLAVE.mes && (Number(anio) === FECHA_CLAVE.anio % 100 || Number(anio) === FECHA_CLAVE.anio);
+
+            if (correcta) {
+                bloque.classList.remove("error");
+                bloque.classList.add("enviado");
+                abrirCandadoCorazon();
+            } else {
+                intentosFecha++;
+                bloque.classList.remove("error");
+                void bloque.offsetWidth;
+                bloque.classList.add("error");
+                texto.textContent = intentosFecha >= 3
+                    ? PISTA_FECHA
+                    : "Esa no es la fecha... intenta otra vez 💜";
+            }
+        }
+
+        function rafagaCorazones() {
+            const escena = document.getElementById("escena-candado");
+            const rafaga = document.createElement("div");
+            rafaga.className = "rafaga";
+            const rayos = document.createElement("div");
+            rayos.className = "rayos";
+            rafaga.appendChild(rayos);
+            const colores = ["#d8b4fe", "#a855f7", "#f3e8ff", "#e879f9"];
+            const total = 30;
+            for (let i = 0; i < total; i++) {
+                const h = document.createElement("span");
+                h.className = "corazon-volador";
+                h.textContent = "♥";
+                const ang = (Math.PI * 2 * i / total) + Math.random() * 0.3;
+                const dist = 130 + Math.random() * 190;
+                h.style.setProperty("--x", Math.cos(ang) * dist + "px");
+                h.style.setProperty("--y", Math.sin(ang) * dist + "px");
+                h.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+                h.style.setProperty("--s", (12 + Math.random() * 22) + "px");
+                h.style.setProperty("--c", colores[i % colores.length]);
+                h.style.setProperty("--d", (Math.random() * 0.25) + "s");
+                rafaga.appendChild(h);
+            }
+            for (let i = 0; i < 2; i++) {
+                const o = document.createElement("div");
+                o.className = "onda";
+                o.style.animationDelay = (i * 0.22) + "s";
+                rafaga.appendChild(o);
+            }
+            escena.appendChild(rafaga);
+            document.getElementById("flash-apertura").classList.add("activo");
+        }
+
+        function abrirCandadoCorazon() {
+            if (candadoEnProceso) return;
+            candadoEnProceso = true;
+
+            const escena = document.getElementById("escena-candado");
+            const llave = document.getElementById("llave-wrapper");
+            const pantallaCandado = document.getElementById("pantalla-candado");
+            const textoCandado = document.getElementById("texto-candado");
+            const vistaMenu = document.getElementById("vista-menu");
+
+            pantallaCandado.style.overflow = "hidden";
+            textoCandado.textContent = "Esa fecha lo abre todo...";
+            llave.classList.add("insertada");
+
+            setTimeout(() => {
+                textoCandado.textContent = "Girando...";
+                llave.classList.add("girando");
+                escena.classList.add("girando");
+            }, 520);
+
+            setTimeout(() => {
+                textoCandado.textContent = "¡Abierto!";
+                escena.classList.add("abriendo");
+                llave.classList.add("retirada");
+                rafagaCorazones();
+
+                audio.play().then(() => {
+                    btnPlay.textContent = "⏸";
+                    tarjetaReproductor.classList.add("reproduciendo");
+                }).catch(() => {});
+            }, 1020);
+
+            setTimeout(() => {
+                pantallaCandado.classList.add("desbloqueado");
+                setTimeout(() => vistaMenu.classList.add("animado"), 250);
+            }, 2500);
+        }
+
+        function mostrarVista(nuevoId) {
+            if (transicionEnCurso || nuevoId === vistaActualId) return;
+            transicionEnCurso = true;
+            document.querySelectorAll(".tile-xbox video").forEach(v => v.pause());
+
+            const vistaSaliente = document.getElementById(vistaActualId);
+            const vistaEntrante = document.getElementById(nuevoId);
+            const btnVolver = document.getElementById("btn-volver");
+
+            vistaSaliente.classList.remove("activa", "animado", "animar-lista");
+            vistaSaliente.classList.add("saliendo");
+
+            setTimeout(() => {
+                vistaSaliente.classList.remove("saliendo");
+                vistaEntrante.classList.add("activa");
+
+                if (nuevoId === "vista-menu") {
+                    btnVolver.classList.remove("visible");
+                    setTimeout(() => vistaEntrante.classList.add("animado"), 40);
+                } else {
+                    btnVolver.classList.add("visible");
+                    if (nuevoId === "vista-musica") {
+                        renderizarPlaylist();
+                        setTimeout(() => vistaEntrante.classList.add("animar-lista"), 40);
+                    } else if (nuevoId === "vista-momentos") {
+                        indiceExpandido = -1;
+                        aplicarEstadoExpandido();
+                        setTimeout(() => centrarTarjeta(0), 60);
+                    }
+                }
+
+                vistaActualId = nuevoId;
+                transicionEnCurso = false;
+            }, 280);
+        }
+
+        // =========================================================
+        // REPRODUCTOR DE AUDIO (5 CANCIONES)
+        // =========================================================
+        function cargarCancion(indice, reproducirAhora = true) {
+            indiceActual = indice;
+            const cancion = playlist[indice];
+            audio.src = cancion.archivo;
+            document.getElementById("titulo-actual").textContent = cancion.titulo;
+            document.getElementById("artista-actual").textContent = cancion.artista;
+            document.getElementById("foto-portada").src = cancion.portada;
+
+            barraRelleno.style.width = "0%";
+            tiempoActualEl.textContent = "0:00";
+
+            if (reproducirAhora) {
+                audio.play().then(() => {
+                    btnPlay.textContent = "⏸";
+                    tarjetaReproductor.classList.add("reproduciendo");
+                }).catch(() => {});
+            } else {
+                btnPlay.textContent = "▶";
+                tarjetaReproductor.classList.remove("reproduciendo");
+            }
+            renderizarPlaylist();
+        }
+
+        function alternarPlayPausa() {
+            if (audio.paused) {
+                audio.play();
+                btnPlay.textContent = "⏸";
+                tarjetaReproductor.classList.add("reproduciendo");
+            } else {
+                audio.pause();
+                btnPlay.textContent = "▶";
+                tarjetaReproductor.classList.remove("reproduciendo");
+            }
+        }
+
+        function cancionSiguiente() {
+            cargarCancion((indiceActual + 1) % playlist.length, true);
+        }
+
+        function cancionAnterior() {
+            cargarCancion((indiceActual - 1 + playlist.length) % playlist.length, true);
+        }
+
+        function formatearTiempo(segundos) {
+            if (isNaN(segundos)) return "0:00";
+            const min = Math.floor(segundos / 60);
+            const seg = Math.floor(segundos % 60);
+            return `${min}:${seg < 10 ? "0" : ""}${seg}`;
+        }
+
+        audio.addEventListener("timeupdate", () => {
+            if (audio.duration) {
+                const porcentaje = (audio.currentTime / audio.duration) * 100;
+                barraRelleno.style.width = `${porcentaje}%`;
+                tiempoActualEl.textContent = formatearTiempo(audio.currentTime);
+                tiempoTotalEl.textContent = formatearTiempo(audio.duration);
+            }
+        });
+
+        audio.addEventListener("loadedmetadata", () => {
+            tiempoTotalEl.textContent = formatearTiempo(audio.duration);
+        });
+
+        audio.addEventListener("ended", cancionSiguiente);
+
+        function adelantarCancion(evento) {
+            if (!audio.duration) return;
+            const barra = document.getElementById("barra-progreso");
+            const rect = barra.getBoundingClientRect();
+            const porcentaje = (evento.clientX - rect.left) / rect.width;
+            audio.currentTime = porcentaje * audio.duration;
+        }
+
+        function renderizarPlaylist() {
+            const contenedor = document.getElementById("contenedor-playlist");
+            const miniSVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23160c26'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='%23d8b4fe'>♫</text></svg>";
+            contenedor.innerHTML = "";
+
+            playlist.forEach((cancion, index) => {
+                const div = document.createElement("div");
+                div.className = "item-cancion" + (index === indiceActual ? " activa" : "");
+                div.style.setProperty("--i", index);
+                div.innerHTML = `
+                    <img src="${cancion.portada}" alt="${cancion.titulo}" class="mini-portada-lista" onerror="this.src='${miniSVG}'">
+                    <div class="datos-cancion-lista">
+                        <strong>${cancion.titulo}</strong>
+                        <small>${cancion.artista}</small>
+                    </div>
+                    <span class="estado-cancion">${index === indiceActual ? "♫ Sonando" : "▶ Elegir"}</span>
+                `;
+                div.onclick = () => {
+                    cargarCancion(index, true);
+                    mostrarVista("vista-menu");
+                };
+                contenedor.appendChild(div);
+            });
+        }
+
+        // =========================================================
+        // CONTADOR DE TIEMPO
+        // =========================================================
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - FECHA_INICIO;
+
+            if (diferencia > 0) {
+                document.getElementById("dias").textContent = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                document.getElementById("horas").textContent = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+                document.getElementById("minutos").textContent = Math.floor((diferencia / 1000 / 60) % 60);
+                document.getElementById("segundos").textContent = Math.floor((diferencia / 1000) % 60);
+            }
+        }
+
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+    </script>
+</body>
+</html>
