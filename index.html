@@ -1827,7 +1827,7 @@
 
         // Las 22 fotos apuntan a assets/momentos1.jpg ... assets/.jpg
         // Momentos que son VIDEO: número del momento -> archivo (cambia la extensión si es otra: .mov, .webm...)
-        const VIDEOS_MOMENTOS = { 4: "assets/momentos4.mp4" };
+        const VIDEOS_MOMENTOS = { 4: "momentos4.mp4" };
         const esVideo = (ruta) => /\.(mp4|webm|mov|m4v|ogg)$/i.test(ruta);
 const FECHAS_MOMENTOS = [
     "13 de noviembre, 2026",   // momento1
@@ -1856,7 +1856,7 @@ const FECHAS_MOMENTOS = [
    
 
 const FOTOS_MOMENTOS = Array.from({ length: 22 }, (_, i) => ({
-    archivo: VIDEOS_MOMENTOS[i + 1] || `assets/momentos${i + 1}.jpg`,
+    archivo: VIDEOS_MOMENTOS[i + 1] || `momentos${i + 1}.jpg`,
     titulo: `Recuerdo #${i + 1}`,
     fecha: FECHAS_MOMENTOS[i] || "Fecha por definir"
 }));
